@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RenAIssance Technology — Intelligent Health Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAF8;
+            --bg-card: #FFFFFF;
+            --text: #1A1A1A;
+            --text-secondary: #5C5C5C;
+            --accent: #2D5A3D;
+            --accent-light: #E8F0EB;
+            --border: #E8E8E4;
+            --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(250,250,248,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+        }
+        .nav-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.35rem;
+            letter-spacing: -0.01em;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .logo span { color: var(--accent); font-weight: 400; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a {
+            font-size: 0.875rem; color: var(--text-secondary);
+            text-decoration: none; transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .hero {
+            padding: 10rem 2rem 5rem;
+            max-width: 1100px; margin: 0 auto;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 100px;
+            letter-spacing: 0.03em;
+            margin-bottom: 2rem;
+        }
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            max-width: 700px;
+            margin-left: auto; margin-right: auto;
+        }
+        .hero h1 em { font-style: italic; color: var(--accent); }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .hero-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(45,90,61,0.25);
+        }
+        .hero-cta svg { width: 16px; height: 16px; }
+        section {
+            max-width: 1100px; margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+        }
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .card-icon {
+            width: 40px; height: 40px;
+            background: var(--accent-light);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.25rem;
+            color: var(--accent);
+        }
+        .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
+        .card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; }
+        .principles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .principle {
+            padding: 1.5rem;
+            border-left: 2px solid var(--accent);
+            background: var(--bg-card);
+            border-radius: 0 8px 8px 0;
+        }
+        .principle h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+        .principle p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+        .stack-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+        }
+        .stack-tag {
+            padding: 0.4rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+        .divider {
+            max-width: 1100px;
+            margin: 0 auto;
+            border: none;
+            border-top: 1px solid var(--border);
+        }
+        footer {
+            max-width: 1100px; margin: 0 auto;
+            padding: 3rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-left { font-size: 0.85rem; color: var(--text-secondary); }
+        .footer-left .logo { display: block; margin-bottom: 0.4rem; }
+        .footer-contact { font-size: 0.85rem; color: var(--text-secondary); text-align: right; }
+        .footer-contact a { color: var(--accent); text-decoration: none; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-badge, .hero h1, .hero p, .hero-cta { animation: fadeUp 0.6s ease-out both; }
+        .hero h1 { animation-delay: 0.1s; }
+        .hero p { animation-delay: 0.2s; }
+        .hero-cta { animation-delay: 0.3s; }
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .hero { padding: 8rem 1.5rem 3rem; }
+            section { padding: 3rem 1.5rem; }
+            footer { flex-direction: column; text-align: center; }
+            .footer-contact { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="logo">Ren<span>AI</span>ssance</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#technology">Technology</a>
+            <a href="#principles">Principles</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="hero-badge">AI-Powered Lifestyle Health</div>
+    <h1>Better health outcomes through <em>intelligent lifestyle management</em></h1>
+    <p>We build AI-driven platforms that help people optimize their daily habits — nutrition, hydration, exercise, and wellness routines — to achieve lasting metabolic health improvements.</p>
+    <a href="mailto:david.chengang@gmail.com" class="hero-cta">
+        Get in Touch
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" /></svg>
+    </a>
+</div>
+
+<hr class="divider">
+
+<section id="about">
+    <div class="section-label">What We Do</div>
+    <div class="section-title">Turning health data into actionable daily habits</div>
+    <p class="section-desc">Most people know they should eat better and move more. The hard part is knowing exactly what to do, when, and staying consistent. Our AI platform bridges that gap — turning complex health indicators into simple, personalized daily actions.</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5l-2.47 2.47a2.25 2.25 0 01-1.591.659H9.061a2.25 2.25 0 01-1.591-.659L5 14.5m14 0V5.846a2.25 2.25 0 00-2.25-2.25H7.25A2.25 2.25 0 005 5.846V14.5" /></svg>
+            </div>
+            <h3>Smart Health Insights</h3>
+            <p>Our system reads routine health check-up results in context — considering age, lifestyle, and personal history — to highlight what actually needs attention and what doesn't.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" /></svg>
+            </div>
+            <h3>Personalized Daily Plans</h3>
+            <p>Every user gets tailored nutrition guidance, hydration schedules, and activity suggestions — adapted to their work routine, dietary preferences, and progress over time.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+            </div>
+            <h3>Progress Tracking</h3>
+            <p>Continuous monitoring of key wellness indicators over time — helping users see the impact of their lifestyle changes and stay motivated for the long run.</p>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<section id="technology">
+    <div class="section-label">Technology</div>
+    <div class="section-title">Built on frontier AI with enterprise-grade infrastructure</div>
+    <p class="section-desc">Our platform leverages large language models for natural conversation and intelligent reasoning, deployed on secure cloud infrastructure with full data protection.</p>
+
+    <div class="stack-row">
+        <span class="stack-tag">Large Language Models</span>
+        <span class="stack-tag">Natural Language Processing</span>
+        <span class="stack-tag">Google Cloud Platform</span>
+        <span class="stack-tag">Personalization Engine</span>
+        <span class="stack-tag">Real-time Monitoring</span>
+        <span class="stack-tag">API-first Architecture</span>
+        <span class="stack-tag">End-to-end Encryption</span>
+    </div>
+</section>
+
+<hr class="divider">
+
+<section id="principles">
+    <div class="section-label">Our Principles</div>
+    <div class="section-title">Responsible AI for wellness</div>
+    <p class="section-desc">We build technology that empowers people to take control of their health — with clear boundaries and professional safeguards.</p>
+
+    <div class="principles">
+        <div class="principle">
+            <h4>Wellness, Not Diagnosis</h4>
+            <p>Our AI helps users understand their health data and build better habits. Clinical diagnoses are always the domain of licensed professionals.</p>
+        </div>
+        <div class="principle">
+            <h4>Professional Guidance</h4>
+            <p>When health indicators suggest the need for clinical attention, the system directs users to consult qualified healthcare providers.</p>
+        </div>
+        <div class="principle">
+            <h4>Human Oversight</h4>
+            <p>Our health advisory team reviews AI-generated wellness plans to ensure quality and appropriateness.</p>
+        </div>
+        <div class="principle">
+            <h4>Data Privacy</h4>
+            <p>Health data is encrypted, never shared with third parties, and users retain full control over their personal information.</p>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<footer id="contact">
+    <div class="footer-left">
+        <a href="#" class="logo">Ren<span>AI</span>ssance</a>
+        © 2026 RenAIssance Technology. Singapore.
+    </div>
+    <div class="footer-contact">
+        <a href="mailto:david.chengang@gmail.com">david.chengang@gmail.com</a><br>
+        Singapore
+    </div>
+</footer>
+
+</body>
+</html>
